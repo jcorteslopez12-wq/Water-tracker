@@ -6,7 +6,7 @@
   <title>Water Tracker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@600;700&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --cream-banner: #faebd2;
@@ -16,8 +16,6 @@
       --pink-footer: #f7c5d6;
       --pink-soft: #fff3f7;
       --box-bg: #ffffff;
-      --water-color: #a7dcf7;
-      --water-surface: #7cc4eb;
       --text-main: #494246;
       --text-footer: #6b4955;
     }
@@ -42,10 +40,9 @@
       padding: 2px 3px;
     }
 
-    /* Pensado para columnas angostas al lado del habit tracker */
     .tracker-frame {
       width: 100%;
-      max-width: 220px;
+      max-width: 245px;
     }
 
     .title-band {
@@ -85,23 +82,32 @@
       flex-direction: column;
     }
 
-    /* Misma altura aproximada que cabecera + 5 filas del habit tracker */
+    /* Alto ajustado a 176px para igualar la altura total del Habit Tracker */
     .water-stage {
-      height: 154px;
-      padding: 6px 8px;
+      height: 176px;
+      padding: 6px 7px;
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--box-bg);
+    }
+
+    .left-column {
+      height: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      background-color: var(--box-bg);
     }
 
     .glass-svg-wrap {
-      width: 78px;
-      height: 104px;
+      width: 68px;
+      height: 112px;
       display: flex;
       align-items: center;
       justify-content: center;
+      margin-top: 2px;
     }
 
     .glass-svg-wrap svg {
@@ -121,19 +127,90 @@
     .readout-box {
       width: 100%;
       text-align: center;
-      line-height: 1.2;
+      line-height: 1.15;
+      padding-bottom: 2px;
     }
 
     .liters-readout {
-      font-size: 0.68rem;
+      font-size: 0.62rem;
       font-weight: 700;
       color: var(--text-main);
     }
 
     .cups-readout {
-      font-size: 0.52rem;
+      font-size: 0.48rem;
       font-weight: 500;
       color: var(--text-footer);
+    }
+
+    /* Mascota pixelada + burbuja pixelada a la derecha */
+    .companion-column {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding-right: 2px;
+    }
+
+    .pixel-bubble {
+      position: relative;
+      background-color: #fff8fa;
+      border: 2px solid #e2789b;
+      box-shadow: 2px 2px 0px #f3bfd0;
+      padding: 5px 6px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.44rem;
+      line-height: 1.45;
+      color: #5c3d48;
+      text-align: center;
+      max-width: 100%;
+      image-rendering: pixelated;
+    }
+
+    .pixel-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 6px solid #e2789b;
+    }
+
+    .pixel-bubble::before {
+      content: '';
+      position: absolute;
+      bottom: -3.5px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      width: 0;
+      height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 4.5px solid #fff8fa;
+    }
+
+    .mascot-wrap {
+      width: 78px;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mascot-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      display: block;
     }
 
     .bottom-strip {
@@ -191,99 +268,95 @@
 
     <div class="tracker-board">
       <div class="water-stage">
-        <div class="glass-svg-wrap">
-          <svg viewBox="0 0 100 132" aria-label="Water glass">
-            <defs>
-              <!-- Recorte interno del vaso -->
-              <clipPath id="glass-inner-clip">
-                <path d="M22 24 L78 24 L72 114 Q71.5 121 64 121 L36 121 Q28.5 121 28 114 Z" />
-              </clipPath>
-              <!-- Degradado del agua -->
-              <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#bce6fb" stop-opacity="0.88" />
-                <stop offset="100%" stop-color="#8fd0f2" stop-opacity="0.95" />
-              </linearGradient>
-            </defs>
+        <div class="left-column">
+          <div class="glass-svg-wrap">
+            <svg viewBox="0 0 100 132" aria-label="Water glass">
+              <defs>
+                <clipPath id="glass-inner-clip">
+                  <path d="M22 24 L78 24 L72 114 Q71.5 121 64 121 L36 121 Q28.5 121 28 114 Z" />
+                </clipPath>
+                <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#bce6fb" stop-opacity="0.88" />
+                  <stop offset="100%" stop-color="#8fd0f2" stop-opacity="0.95" />
+                </linearGradient>
+              </defs>
 
-            <!-- Fondo suave del vaso vacío -->
-            <path
-              d="M22 24 L78 24 L72 114 Q71.5 121 64 121 L36 121 Q28.5 121 28 114 Z"
-              fill="#fff9fb"
-            />
-
-            <!-- Nivel de agua (y va de 122 cuando está vacío hasta 34 cuando está lleno) -->
-            <g clip-path="url(#glass-inner-clip)">
-              <rect
-                id="water-rect"
-                class="water-rect"
-                x="20"
-                y="122"
-                width="60"
-                height="0"
-                fill="url(#waterGrad)"
+              <!-- Fondo suave del vaso sin frutillas -->
+              <path
+                d="M22 24 L78 24 L72 114 Q71.5 121 64 121 L36 121 Q28.5 121 28 114 Z"
+                fill="#fff9fb"
               />
-              <line
-                id="water-top-line"
-                class="water-top-line"
-                x1="22"
-                y1="122"
-                x2="78"
-                y2="122"
-                stroke="#67b8e6"
-                stroke-width="2"
-                opacity="0"
+
+              <!-- Agua dinámica (0 a 8 vasos de 250ml = 2.00L) -->
+              <g clip-path="url(#glass-inner-clip)">
+                <rect
+                  id="water-rect"
+                  class="water-rect"
+                  x="20"
+                  y="122"
+                  width="60"
+                  height="0"
+                  fill="url(#waterGrad)"
+                />
+                <line
+                  id="water-top-line"
+                  class="water-top-line"
+                  x1="22"
+                  y1="122"
+                  x2="78"
+                  y2="122"
+                  stroke="#67b8e6"
+                  stroke-width="2"
+                  opacity="0"
+                />
+              </g>
+
+              <!-- Reflejo sutil de cristal -->
+              <path
+                d="M30 32 L27 110"
+                stroke="#ffffff"
+                stroke-width="3"
+                stroke-linecap="round"
+                opacity="0.65"
               />
-            </g>
 
-            <!-- Detalles decorativos de fresitas suaves en el vaso -->
-            <g opacity="0.72">
-              <ellipse cx="37" cy="64" rx="5.5" ry="7" fill="#f27a9d" />
-              <path d="M34 57 Q37 54 40 57 L37 59 Z" fill="#88c498" />
-              <circle cx="35.5" cy="63" r="0.7" fill="#fff" />
-              <circle cx="38.5" cy="64" r="0.7" fill="#fff" />
-              <circle cx="37" cy="67" r="0.7" fill="#fff" />
+              <!-- Contorno del vaso -->
+              <path
+                d="M22 24 L78 24 L72 114 Q71.5 121 64 121 L36 121 Q28.5 121 28 114 Z"
+                fill="none"
+                stroke="#ef9bb8"
+                stroke-width="2.4"
+                stroke-linejoin="round"
+              />
 
-              <ellipse cx="62" cy="82" rx="5" ry="6.5" fill="#f27a9d" />
-              <path d="M59.5 76 Q62 73.5 64.5 76 L62 78 Z" fill="#88c498" />
-              <circle cx="61" cy="81" r="0.7" fill="#fff" />
-              <circle cx="63.5" cy="82.5" r="0.7" fill="#fff" />
-              <circle cx="62" cy="85" r="0.7" fill="#fff" />
-            </g>
+              <!-- Borde superior -->
+              <ellipse
+                cx="50"
+                cy="24"
+                rx="28"
+                ry="5.5"
+                fill="#fff3f7"
+                stroke="#ef9bb8"
+                stroke-width="2.2"
+              />
+            </svg>
+          </div>
 
-            <!-- Brillo vertical en el cristal -->
-            <path
-              d="M30 32 L27 110"
-              stroke="#ffffff"
-              stroke-width="3"
-              stroke-linecap="round"
-              opacity="0.65"
-            />
-
-            <!-- Contorno exterior del vaso -->
-            <path
-              d="M22 24 L78 24 L72 114 Q71.5 121 64 121 L36 121 Q28.5 121 28 114 Z"
-              fill="none"
-              stroke="#ef9bb8"
-              stroke-width="2.4"
-              stroke-linejoin="round"
-            />
-
-            <!-- Borde superior elíptico del vaso -->
-            <ellipse
-              cx="50"
-              cy="24"
-              rx="28"
-              ry="5.5"
-              fill="#fff3f7"
-              stroke="#ef9bb8"
-              stroke-width="2.2"
-            />
-          </svg>
+          <div class="readout-box">
+            <div class="liters-readout" id="liters-text">0.00L / 2.00L</div>
+            <div class="cups-readout" id="cups-text">0/8 · 0ml · 0%</div>
+          </div>
         </div>
 
-        <div class="readout-box">
-          <div class="liters-readout" id="liters-text">0.00L / 2.00L</div>
-          <div class="cups-readout" id="cups-text">0/8 · 0ml · 0%</div>
+        <div class="companion-column">
+          <div class="pixel-bubble">you can do it!</div>
+          <div class="mascot-wrap">
+            <img
+              class="mascot-img"
+              src="./mascot.png"
+              alt="Pixel mascot"
+            />
+          </div>
         </div>
       </div>
 
@@ -305,11 +378,10 @@
   <script>
     const MAX_CUPS = 8; // 8 x 250ml = 2000ml (2.00L)
     const ML_PER_CUP = 250;
-    const STORAGE_PREFIX = "notion_water_tracker_svg_v1_";
+    const STORAGE_PREFIX = "notion_water_tracker_svg_v2_";
 
-    // Coordenadas internas del vaso en el SVG
     const WATER_BOTTOM_Y = 122;
-    const WATER_MAX_HEIGHT = 88; // sube hasta y = 34 al completar los 8 vasos
+    const WATER_MAX_HEIGHT = 88;
 
     let activeDate = new Date();
     activeDate.setHours(0, 0, 0, 0);
@@ -359,11 +431,8 @@
       document.getElementById("liters-text").textContent = `${liters}L / 2.00L`;
       document.getElementById("cups-text").textContent = `${cups}/${MAX_CUPS} · ${ml}ml · ${pct}%`;
 
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const isToday = today.getTime() === activeDate.getTime();
       const formatted = activeDate.toLocaleDateString("en-US", { month: "short", day: "2-digit" });
-      document.getElementById("date-label").textContent = isToday ? formatted : formatted;
+      document.getElementById("date-label").textContent = formatted;
     }
 
     function refresh() {
