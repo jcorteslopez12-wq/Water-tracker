@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Water Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream-banner: #faebd2;
+      --pink-border: #f3bfd0;
+      --pink-accent: #ef9bb8;
+      --pink-deep: #e2789b;
+      --pink-footer: #f7c5d6;
+      --pink-soft: #fff3f7;
+      --box-bg: #ffffff;
+      --water-fill: rgba(168, 218, 245, 0.58);
+      --text-main: #494246;
+      --text-footer: #6b4955;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      background: transparent;
+      overflow: hidden;
+      font-family: 'Roboto Mono', monospace;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 2px 4px;
+    }
+
+    .tracker-frame {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .title-band {
+      background-color: var(--cream-banner);
+      width: 100%;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      margin-bottom: 4px;
+    }
+
+    .title-band h1 {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--pink-accent);
+      letter-spacing: -0.2px;
+      line-height: 1;
+    }
+
+    .date-tag {
+      font-size: 0.56rem;
+      font-weight: 600;
+      color: var(--text-footer);
+    }
+
+    .tracker-board {
+      width: 100%;
+      background-color: var(--box-bg);
+      border: 1.5px solid var(--pink-border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .water-stage {
+      height: 154px;
+      padding: 8px 12px;
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      align-items: center;
+      gap: 12px;
+      background-color: var(--box-bg);
+    }
+
+    .glass-container {
+      position: relative;
+      width: 96px;
+      height: 136px;
+      margin: 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+
+    .glass-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .water-level {
+      position: absolute;
+      left: 14%;
+      right: 14%;
+      bottom: 6%;
+      height: 0%;
+      max-height: 76%;
+      background-color: var(--water-fill);
+      border-top: 1.5px solid rgba(116, 189, 232, 0.85);
+      border-radius: 3px 3px 12px 12px;
+      transition: height 0.28s ease;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .stats-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .liters-readout {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .sub-readout {
+      font-size: 0.58rem;
+      font-weight: 500;
+      color: var(--text-footer);
+      line-height: 1.25;
+    }
+
+    .mini-progress-bg {
+      width: 100%;
+      height: 7px;
+      background-color: var(--pink-soft);
+      border: 1px solid var(--pink-border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--pink-deep);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .bottom-strip {
+      background-color: var(--pink-footer);
+      border-top: 1.5px solid var(--pink-border);
+      padding: 4px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 24px;
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .action-btn,
+    .nav-btn {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.56rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+      background-color: #ffffff;
+      border: 1px solid var(--pink-border);
+      border-radius: 3px;
+      padding: 1px 6px;
+      cursor: pointer;
+      line-height: 1.25;
+      user-select: none;
+    }
+
+    .action-btn:hover,
+    .nav-btn:hover {
+      background-color: var(--pink-deep);
+      color: #ffffff;
+      border-color: var(--pink-deep);
+    }
+
+    .day-nav {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .pct-label {
+      font-size: 0.56rem;
+      font-weight: 700;
+      color: var(--text-footer);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="tracker-frame">
+    <div class="title-band">
+      <h1>Water tracker</h1>
+      <span class="date-tag" id="date-label"></span>
+    </div>
+
+    <div class="tracker-board">
+      <div class="water-stage">
+        <div class="glass-container">
+          <div class="water-level" id="water-level"></div>
+          <img
+            id="strawberry-glass"
+            class="glass-img"
+            src="./strawberry-glass.png"
+            alt="Strawberry glass"
+          />
+        </div>
+
+        <div class="stats-panel">
+          <div class="liters-readout" id="liters-text">0.00L / 2.00L</div>
+          <div class="sub-readout" id="cups-text">0 / 8 cups (0 ml)</div>
+          <div class="mini-progress-bg">
+            <div class="mini-progress-fill" id="mini-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-strip">
+        <div class="controls-group">
+          <button class="action-btn" id="minus-cup" title="Remove 250ml">-250ml</button>
+          <button class="action-btn" id="plus-cup" title="Add 250ml">+250ml</button>
+        </div>
+
+        <div class="day-nav">
+          <button class="nav-btn" id="prev-day" title="Previous day">&lt;</button>
+          <button class="nav-btn" id="today-day" title="Today">Today</button>
+          <button class="nav-btn" id="next-day" title="Next day">&gt;</button>
+          <span class="pct-label" id="pct-text">0%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MAX_CUPS = 8; // 8 x 250ml = 2000ml (2L)
+    const ML_PER_CUP = 250;
+    const STORAGE_PREFIX = "notion_water_tracker_v1_";
+
+    let activeDate = new Date();
+    activeDate.setHours(0, 0, 0, 0);
+
+    function formatDateKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function loadCups(date) {
+      try {
+        const raw = localStorage.getItem(STORAGE_PREFIX + formatDateKey(date));
+        const val = Number(raw);
+        if (!Number.isFinite(val)) return 0;
+        return Math.max(0, Math.min(MAX_CUPS, Math.floor(val)));
+      } catch {
+        return 0;
+      }
+    }
+
+    function saveCups(date, cups) {
+      const clamped = Math.max(0, Math.min(MAX_CUPS, cups));
+      localStorage.setItem(STORAGE_PREFIX + formatDateKey(date), String(clamped));
+      renderWaterUI(clamped);
+    }
+
+    function renderWaterUI(cups) {
+      const ml = cups * ML_PER_CUP;
+      const liters = (ml / 1000).toFixed(2);
+      const pct = Math.round((cups / MAX_CUPS) * 100);
+
+      const fillPct = (cups / MAX_CUPS) * 76;
+      document.getElementById("water-level").style.height = `${fillPct}%`;
+      document.getElementById("mini-fill").style.width = `${pct}%`;
+
+      document.getElementById("liters-text").textContent = `${liters}L / 2.00L`;
+      document.getElementById("cups-text").textContent = `${cups} / ${MAX_CUPS} cups (${ml} ml)`;
+      document.getElementById("pct-text").textContent = `${pct}%`;
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const isToday = today.getTime() === activeDate.getTime();
+      const formatted = activeDate.toLocaleDateString("en-US", { month: "short", day: "2-digit" });
+      document.getElementById("date-label").textContent = isToday ? `Today · ${formatted}` : formatted;
+    }
+
+    function refresh() {
+      renderWaterUI(loadCups(activeDate));
+    }
+
+    document.getElementById("plus-cup").addEventListener("click", () => {
+      const current = loadCups(activeDate);
+      saveCups(activeDate, current + 1);
+    });
+
+    document.getElementById("minus-cup").addEventListener("click", () => {
+      const current = loadCups(activeDate);
+      saveCups(activeDate, current - 1);
+    });
+
+    document.getElementById("prev-day").addEventListener("click", () => {
+      activeDate.setDate(activeDate.getDate() - 1);
+      refresh();
+    });
+
+    document.getElementById("next-day").addEventListener("click", () => {
+      activeDate.setDate(activeDate.getDate() + 1);
+      refresh();
+    });
+
+    document.getElementById("today-day").addEventListener("click", () => {
+      activeDate = new Date();
+      activeDate.setHours(0, 0, 0, 0);
+      refresh();
+    });
+
+    refresh();
+  </script>
+</body>
+</html>
