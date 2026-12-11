@@ -16,7 +16,8 @@
       --pink-footer: #f7c5d6;
       --pink-soft: #fff3f7;
       --box-bg: #ffffff;
-      --water-fill: rgba(168, 218, 245, 0.58);
+      --water-color: #a7dcf7;
+      --water-surface: #7cc4eb;
       --text-main: #494246;
       --text-footer: #6b4955;
     }
@@ -38,12 +39,13 @@
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      padding: 2px 4px;
+      padding: 2px 3px;
     }
 
+    /* Pensado para columnas angostas al lado del habit tracker */
     .tracker-frame {
       width: 100%;
-      max-width: 440px;
+      max-width: 220px;
     }
 
     .title-band {
@@ -53,23 +55,25 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 10px;
+      padding: 0 8px;
       margin-bottom: 4px;
     }
 
     .title-band h1 {
       font-family: 'Quicksand', sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--pink-accent);
       letter-spacing: -0.2px;
       line-height: 1;
+      white-space: nowrap;
     }
 
     .date-tag {
-      font-size: 0.56rem;
+      font-size: 0.5rem;
       font-weight: 600;
       color: var(--text-footer);
+      white-space: nowrap;
     }
 
     .tracker-board {
@@ -81,118 +85,86 @@
       flex-direction: column;
     }
 
+    /* Misma altura aproximada que cabecera + 5 filas del habit tracker */
     .water-stage {
       height: 154px;
-      padding: 8px 12px;
-      display: grid;
-      grid-template-columns: 112px 1fr;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
       background-color: var(--box-bg);
     }
 
-    .glass-container {
-      position: relative;
-      width: 96px;
-      height: 136px;
-      margin: 0 auto;
-      border-radius: 14px;
-      overflow: hidden;
-      background-color: #ffffff;
+    .glass-svg-wrap {
+      width: 78px;
+      height: 104px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .glass-img {
+    .glass-svg-wrap svg {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      display: block;
-      position: relative;
-      z-index: 2;
-      pointer-events: none;
+      overflow: visible;
     }
 
-    .water-level {
-      position: absolute;
-      left: 14%;
-      right: 14%;
-      bottom: 6%;
-      height: 0%;
-      max-height: 76%;
-      background-color: var(--water-fill);
-      border-top: 1.5px solid rgba(116, 189, 232, 0.85);
-      border-radius: 3px 3px 12px 12px;
-      transition: height 0.28s ease;
-      z-index: 1;
-      pointer-events: none;
+    .water-rect {
+      transition: y 0.28s ease, height 0.28s ease;
     }
 
-    .stats-panel {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 6px;
+    .water-top-line {
+      transition: y1 0.28s ease, y2 0.28s ease, opacity 0.2s ease;
     }
 
-    .liters-readout {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-main);
+    .readout-box {
+      width: 100%;
+      text-align: center;
       line-height: 1.2;
     }
 
-    .sub-readout {
-      font-size: 0.58rem;
+    .liters-readout {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .cups-readout {
+      font-size: 0.52rem;
       font-weight: 500;
       color: var(--text-footer);
-      line-height: 1.25;
-    }
-
-    .mini-progress-bg {
-      width: 100%;
-      height: 7px;
-      background-color: var(--pink-soft);
-      border: 1px solid var(--pink-border);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .mini-progress-fill {
-      height: 100%;
-      width: 0%;
-      background-color: var(--pink-deep);
-      border-radius: 999px;
-      transition: width 0.25s ease;
     }
 
     .bottom-strip {
       background-color: var(--pink-footer);
       border-top: 1.5px solid var(--pink-border);
-      padding: 4px 6px;
+      padding: 4px 5px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 4px;
+      gap: 3px;
       min-height: 24px;
     }
 
     .controls-group {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
     }
 
     .action-btn,
     .nav-btn {
       font-family: 'Roboto Mono', monospace;
-      font-size: 0.56rem;
+      font-size: 0.52rem;
       font-weight: 700;
       color: var(--pink-deep);
       background-color: #ffffff;
       border: 1px solid var(--pink-border);
       border-radius: 3px;
-      padding: 1px 6px;
+      padding: 1px 4px;
       cursor: pointer;
-      line-height: 1.25;
+      line-height: 1.2;
       user-select: none;
     }
 
@@ -206,14 +178,7 @@
     .day-nav {
       display: flex;
       align-items: center;
-      gap: 3px;
-    }
-
-    .pct-label {
-      font-size: 0.56rem;
-      font-weight: 700;
-      color: var(--text-footer);
-      white-space: nowrap;
+      gap: 2px;
     }
   </style>
 </head>
@@ -226,45 +191,125 @@
 
     <div class="tracker-board">
       <div class="water-stage">
-        <div class="glass-container">
-          <div class="water-level" id="water-level"></div>
-          <img
-            id="strawberry-glass"
-            class="glass-img"
-            src="./strawberry-glass.png"
-            alt="Strawberry glass"
-          />
+        <div class="glass-svg-wrap">
+          <svg viewBox="0 0 100 132" aria-label="Water glass">
+            <defs>
+              <!-- Recorte interno del vaso -->
+              <clipPath id="glass-inner-clip">
+                <path d="M22 24 L78 24 L72 114 Q71.5 121 64 121 L36 121 Q28.5 121 28 114 Z" />
+              </clipPath>
+              <!-- Degradado del agua -->
+              <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#bce6fb" stop-opacity="0.88" />
+                <stop offset="100%" stop-color="#8fd0f2" stop-opacity="0.95" />
+              </linearGradient>
+            </defs>
+
+            <!-- Fondo suave del vaso vacío -->
+            <path
+              d="M22 24 L78 24 L72 114 Q71.5 121 64 121 L36 121 Q28.5 121 28 114 Z"
+              fill="#fff9fb"
+            />
+
+            <!-- Nivel de agua (y va de 122 cuando está vacío hasta 34 cuando está lleno) -->
+            <g clip-path="url(#glass-inner-clip)">
+              <rect
+                id="water-rect"
+                class="water-rect"
+                x="20"
+                y="122"
+                width="60"
+                height="0"
+                fill="url(#waterGrad)"
+              />
+              <line
+                id="water-top-line"
+                class="water-top-line"
+                x1="22"
+                y1="122"
+                x2="78"
+                y2="122"
+                stroke="#67b8e6"
+                stroke-width="2"
+                opacity="0"
+              />
+            </g>
+
+            <!-- Detalles decorativos de fresitas suaves en el vaso -->
+            <g opacity="0.72">
+              <ellipse cx="37" cy="64" rx="5.5" ry="7" fill="#f27a9d" />
+              <path d="M34 57 Q37 54 40 57 L37 59 Z" fill="#88c498" />
+              <circle cx="35.5" cy="63" r="0.7" fill="#fff" />
+              <circle cx="38.5" cy="64" r="0.7" fill="#fff" />
+              <circle cx="37" cy="67" r="0.7" fill="#fff" />
+
+              <ellipse cx="62" cy="82" rx="5" ry="6.5" fill="#f27a9d" />
+              <path d="M59.5 76 Q62 73.5 64.5 76 L62 78 Z" fill="#88c498" />
+              <circle cx="61" cy="81" r="0.7" fill="#fff" />
+              <circle cx="63.5" cy="82.5" r="0.7" fill="#fff" />
+              <circle cx="62" cy="85" r="0.7" fill="#fff" />
+            </g>
+
+            <!-- Brillo vertical en el cristal -->
+            <path
+              d="M30 32 L27 110"
+              stroke="#ffffff"
+              stroke-width="3"
+              stroke-linecap="round"
+              opacity="0.65"
+            />
+
+            <!-- Contorno exterior del vaso -->
+            <path
+              d="M22 24 L78 24 L72 114 Q71.5 121 64 121 L36 121 Q28.5 121 28 114 Z"
+              fill="none"
+              stroke="#ef9bb8"
+              stroke-width="2.4"
+              stroke-linejoin="round"
+            />
+
+            <!-- Borde superior elíptico del vaso -->
+            <ellipse
+              cx="50"
+              cy="24"
+              rx="28"
+              ry="5.5"
+              fill="#fff3f7"
+              stroke="#ef9bb8"
+              stroke-width="2.2"
+            />
+          </svg>
         </div>
 
-        <div class="stats-panel">
+        <div class="readout-box">
           <div class="liters-readout" id="liters-text">0.00L / 2.00L</div>
-          <div class="sub-readout" id="cups-text">0 / 8 cups (0 ml)</div>
-          <div class="mini-progress-bg">
-            <div class="mini-progress-fill" id="mini-fill"></div>
-          </div>
+          <div class="cups-readout" id="cups-text">0/8 · 0ml · 0%</div>
         </div>
       </div>
 
       <div class="bottom-strip">
         <div class="controls-group">
-          <button class="action-btn" id="minus-cup" title="Remove 250ml">-250ml</button>
-          <button class="action-btn" id="plus-cup" title="Add 250ml">+250ml</button>
+          <button class="action-btn" id="minus-cup" title="Remove 250ml">-</button>
+          <button class="action-btn" id="plus-cup" title="Add 250ml">+</button>
         </div>
 
         <div class="day-nav">
           <button class="nav-btn" id="prev-day" title="Previous day">&lt;</button>
           <button class="nav-btn" id="today-day" title="Today">Today</button>
           <button class="nav-btn" id="next-day" title="Next day">&gt;</button>
-          <span class="pct-label" id="pct-text">0%</span>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const MAX_CUPS = 8; // 8 x 250ml = 2000ml (2L)
+    const MAX_CUPS = 8; // 8 x 250ml = 2000ml (2.00L)
     const ML_PER_CUP = 250;
-    const STORAGE_PREFIX = "notion_water_tracker_v1_";
+    const STORAGE_PREFIX = "notion_water_tracker_svg_v1_";
+
+    // Coordenadas internas del vaso en el SVG
+    const WATER_BOTTOM_Y = 122;
+    const WATER_MAX_HEIGHT = 88; // sube hasta y = 34 al completar los 8 vasos
 
     let activeDate = new Date();
     activeDate.setHours(0, 0, 0, 0);
@@ -298,19 +343,27 @@
       const liters = (ml / 1000).toFixed(2);
       const pct = Math.round((cups / MAX_CUPS) * 100);
 
-      const fillPct = (cups / MAX_CUPS) * 76;
-      document.getElementById("water-level").style.height = `${fillPct}%`;
-      document.getElementById("mini-fill").style.width = `${pct}%`;
+      const height = (cups / MAX_CUPS) * WATER_MAX_HEIGHT;
+      const yPos = WATER_BOTTOM_Y - height;
+
+      const waterRect = document.getElementById("water-rect");
+      const waterLine = document.getElementById("water-top-line");
+
+      waterRect.setAttribute("y", yPos.toFixed(1));
+      waterRect.setAttribute("height", height.toFixed(1));
+
+      waterLine.setAttribute("y1", yPos.toFixed(1));
+      waterLine.setAttribute("y2", yPos.toFixed(1));
+      waterLine.style.opacity = cups > 0 ? "0.9" : "0";
 
       document.getElementById("liters-text").textContent = `${liters}L / 2.00L`;
-      document.getElementById("cups-text").textContent = `${cups} / ${MAX_CUPS} cups (${ml} ml)`;
-      document.getElementById("pct-text").textContent = `${pct}%`;
+      document.getElementById("cups-text").textContent = `${cups}/${MAX_CUPS} · ${ml}ml · ${pct}%`;
 
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       const isToday = today.getTime() === activeDate.getTime();
       const formatted = activeDate.toLocaleDateString("en-US", { month: "short", day: "2-digit" });
-      document.getElementById("date-label").textContent = isToday ? `Today · ${formatted}` : formatted;
+      document.getElementById("date-label").textContent = isToday ? formatted : formatted;
     }
 
     function refresh() {
@@ -318,13 +371,11 @@
     }
 
     document.getElementById("plus-cup").addEventListener("click", () => {
-      const current = loadCups(activeDate);
-      saveCups(activeDate, current + 1);
+      saveCups(activeDate, loadCups(activeDate) + 1);
     });
 
     document.getElementById("minus-cup").addEventListener("click", () => {
-      const current = loadCups(activeDate);
-      saveCups(activeDate, current - 1);
+      saveCups(activeDate, loadCups(activeDate) - 1);
     });
 
     document.getElementById("prev-day").addEventListener("click", () => {
